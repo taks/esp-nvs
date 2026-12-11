@@ -97,11 +97,11 @@ impl<T: Platform> AlignedOps for T {}
     feature = "esp32h2",
 ))]
 mod chip {
-    use esp_storage::FlashStorage;
+    use esp_bootloader_esp_idf::partitions::FlashRegion;
 
     use crate::platform::Crc;
 
-    impl Crc for FlashStorage<'_> {
+    impl Crc for FlashRegion<'_, '_> {
         fn crc32(init: u32, data: &[u8]) -> u32 {
             esp_hal::rom::crc::crc32_le(init, data)
         }
